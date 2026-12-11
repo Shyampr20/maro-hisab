@@ -14,11 +14,7 @@ class HomeShell extends StatelessWidget {
       body: navigationShell,
       floatingActionButton: FloatingActionButton(
         tooltip: AppStrings.addTransaction,
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text(AppStrings.comingSoon)),
-          );
-        },
+        onPressed: () => context.push('/add'),
         child: const Icon(Icons.add),
       ),
       bottomNavigationBar: NavigationBar(
@@ -40,6 +36,10 @@ class HomeShell extends StatelessWidget {
               icon: Icon(Icons.bar_chart_outlined),
               selectedIcon: Icon(Icons.bar_chart),
               label: AppStrings.reports),
+          NavigationDestination(
+              icon: Icon(Icons.savings_outlined),
+              selectedIcon: Icon(Icons.savings),
+              label: 'બજેટ'),
           NavigationDestination(
               icon: Icon(Icons.settings_outlined),
               selectedIcon: Icon(Icons.settings),
