@@ -1,0 +1,42 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android platform files
+        run: |
+          flutter create --platforms=android --org com.maro.hisab --project-name maro_hisab _tmp
+          cp -r _tmp/android ./android
+          rm -rf _tmp
+          sed -i 's/android:label="[^"]*"/android:label="મારો હિસાબ"/' android/app/src/main/AndroidManifest.xml
+
+      - run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk Maro_Hisab.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Maro_Hisab_APK
+          path: Maro_Hisab.apk
