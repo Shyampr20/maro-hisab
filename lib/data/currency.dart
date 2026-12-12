@@ -23,7 +23,7 @@ class Cur {
     Cur('JPY', 'Japanese Yen', '¥'),
   ];
 
-  static String symbol(String code) {
+  static String symbolOf(String code) {
     for (final c in list) {
       if (c.code == code) return c.symbol;
     }

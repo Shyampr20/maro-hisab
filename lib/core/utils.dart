@@ -24,7 +24,7 @@ class Fmt {
   Fmt._();
   static final NumberFormat _n = NumberFormat('#,##0.00');
 
-  static String money(double v, String code) => '${Cur.symbol(code)} ${_n.format(v)}';
+  static String money(double v, String code) => '${Cur.symbolOf(code)} ${_n.format(v)}';
   static String date(DateTime d) => DateFormat('d MMM y', 'gu').format(d);
   static String month(DateTime d) => DateFormat('MMMM y', 'gu').format(d);
   static String dateTime(DateTime d) => DateFormat('d MMM y, HH:mm', 'gu').format(d);
