@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'app.dart';
 import 'core/firebase_boot.dart';
+import 'core/i18n/translations.dart';
 import 'data/currency.dart';
 import 'data/db.dart';
 import 'data/repository.dart';
@@ -15,6 +16,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
   await Settings.init();
+  L.current = Settings.lang;
   await AppDb.get();
   await Rates.load();
   await FirebaseBoot.init();

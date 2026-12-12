@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 
 import '../data/currency.dart';
+import 'i18n/translations.dart';
 
 typedef Range = (DateTime, DateTime);
 
@@ -25,9 +26,9 @@ class Fmt {
   static final NumberFormat _n = NumberFormat('#,##0.00');
 
   static String money(double v, String code) => '${Cur.symbolOf(code)} ${_n.format(v)}';
-  static String date(DateTime d) => DateFormat('d MMM y', 'gu').format(d);
-  static String month(DateTime d) => DateFormat('MMMM y', 'gu').format(d);
-  static String dateTime(DateTime d) => DateFormat('d MMM y, HH:mm', 'gu').format(d);
+  static String date(DateTime d) => DateFormat('d MMM y', L.current).format(d);
+  static String month(DateTime d) => DateFormat('MMMM y', L.current).format(d);
+  static String dateTime(DateTime d) => DateFormat('d MMM y, HH:mm', L.current).format(d);
   static String monthKey(DateTime d) => DateFormat('yyyy-MM').format(d);
   static String iso(DateTime d) => DateFormat('yyyy-MM-dd').format(d);
 }

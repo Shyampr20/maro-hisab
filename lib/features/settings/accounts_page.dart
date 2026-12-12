@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -26,7 +27,7 @@ Future<void> showAccountDialog(BuildContext context, {Account? account}) async {
             children: [
               TextField(
                 controller: name,
-                decoration: const InputDecoration(labelText: 'નામ', border: OutlineInputBorder()),
+                decoration: const InputDecoration(label: Text('નામ'), border: OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               DropField<String>(
@@ -47,7 +48,7 @@ Future<void> showAccountDialog(BuildContext context, {Account? account}) async {
                 controller: opening,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
                 decoration: const InputDecoration(
-                  labelText: 'શરૂઆતનું બેલેન્સ',
+                  label: Text('શરૂઆતનું બેલેન્સ'),
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -112,7 +113,7 @@ class AccountsPage extends ConsumerWidget {
                   IconButton(
                     icon: const Icon(Icons.delete_outline),
                     onPressed: () async {
-                      if (await confirm(context, '"${a.name}" ખાતું કાઢી નાખવું?')) {
+                      if (await confirm(context, '${a.name}: ખાતું કાઢી નાખવું?')) {
                         await Repo.i.remove('accounts', a.id);
                       }
                     },

@@ -8,6 +8,8 @@ import 'data/settings.dart';
 /// Incremented after any data change so providers reload.
 final refreshProvider = StateProvider<int>((ref) => 0);
 
+final langProvider = StateProvider<String>((ref) => Settings.lang);
+
 final baseProvider = StateProvider<String>((ref) => Settings.baseCurrency);
 
 final accountsProvider = FutureProvider<List<Account>>((ref) {

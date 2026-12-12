@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:local_auth/local_auth.dart';
 
+import '../../core/i18n/translations.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/settings.dart';
@@ -20,7 +22,7 @@ class Bio {
   static Future<bool> authenticate() async {
     try {
       return await _a.authenticate(
-        localizedReason: 'મારો હિસાબ ખોલવા ઓળખ આપો',
+        localizedReason: L.tr('મારો હિસાબ ખોલવા ઓળખ આપો', L.current),
         options: const AuthenticationOptions(biometricOnly: true),
       );
     } catch (_) {

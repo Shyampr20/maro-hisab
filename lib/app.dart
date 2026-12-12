@@ -1,24 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/l10n/app_strings.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'data/settings.dart';
 import 'features/lock/lock_screen.dart';
+import 'providers.dart';
 import 'sync/sync_service.dart';
 
-class MaroHisabApp extends StatelessWidget {
+class MaroHisabApp extends ConsumerWidget {
   const MaroHisabApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(langProvider);
     return MaterialApp.router(
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      locale: const Locale('gu'),
-      supportedLocales: const [Locale('gu'), Locale('en')],
+      locale: Locale(lang),
+      supportedLocales: const [Locale('gu'), Locale('hi'), Locale('en')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

@@ -16,6 +16,11 @@ class Settings {
     _p.setString('base', v);
   }
 
+  static String get lang => _p.getString('lang') ?? 'gu';
+  static set lang(String v) {
+    _p.setString('lang', v);
+  }
+
   static bool get hasPin => (_p.getString('pin') ?? '').isNotEmpty;
   static String _hash(String pin) =>
       sha256.convert(utf8.encode('maro_hisab:$pin')).toString();

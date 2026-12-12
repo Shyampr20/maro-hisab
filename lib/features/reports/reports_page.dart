@@ -1,7 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/i18n/translations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils.dart';
 import '../../data/models.dart';
@@ -88,6 +90,7 @@ class _ReportsPageState extends ConsumerState<ReportsPage> {
     final catList = byCat.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 
     final data = ReportData(
+      lang: L.current,
       title: 'મારો હિસાબ – રિપોર્ટ',
       subtitle: _label,
       base: base,

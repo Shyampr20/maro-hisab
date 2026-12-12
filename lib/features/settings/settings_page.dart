@@ -1,9 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/firebase_boot.dart';
+import '../../core/i18n/translations.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/currency.dart';
@@ -26,12 +28,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (v == old) return;
     final ok = await confirm(
       context,
-      'મુખ્ય ચલણ $v કરશો? બધા વ્યવહારોની રકમ $v માં ફરી ગણાશે (હાલના વિનિમય દર મુજબ). બજેટ અને બચત લક્ષ્યની રકમ બદલાશે નહીં.',
+      'મુખ્ય ચલણ બદલવાથી બધા વ્યવહારોની રકમ હાલના વિનિમય દર મુજબ ફરી ગણાશે. બજેટ અને બચત લક્ષ્યની રકમ બદલાશે નહીં. ચાલુ રાખવું? ($v)',
     );
     if (!ok) return;
     Settings.baseCurrency = v;
     ref.read(baseProvider.notifier).state = v;
     await Repo.i.rebase(v);
+  }
+
+  void _changeLang(String v) {
+    Settings.lang = v;
+    L.current = v;
+    ref.read(langProvider.notifier).state = v;
+    ref.read(refreshProvider.notifier).state++;
   }
 
   Future<void> _togglePin(bool on) async {
@@ -65,6 +74,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         padding: const EdgeInsets.all(16),
         children: [
           const SectionTitle('સામાન્ય'),
+          DropField<String>(
+            label: 'ભાષા',
+            value: ref.watch(langProvider),
+            items: const {'gu': 'ગુજરાતી', 'hi': 'हिन्दी', 'en': 'English'},
+            onChanged: _changeLang,
+          ),
+          const SizedBox(height: 12),
           DropField<String>(
             label: 'મુખ્ય ચલણ',
             value: base,
@@ -205,13 +221,13 @@ class _CloudCardState extends State<_CloudCard> {
           TextField(
             controller: _email,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+            decoration: const InputDecoration(label: Text('Email'), border: OutlineInputBorder()),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _pass,
             obscureText: true,
-            decoration: const InputDecoration(labelText: 'Password (6+ અક્ષર)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(label: Text('Password (6+ અક્ષર)'), border: OutlineInputBorder()),
           ),
           if (_msg != null)
             Padding(

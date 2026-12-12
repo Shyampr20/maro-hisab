@@ -9,6 +9,7 @@ import 'package:pdf/pdf.dart' show PdfPageFormat;
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import '../core/i18n/translations.dart';
 import '../core/utils.dart';
 import '../data/models.dart';
 
@@ -23,6 +24,7 @@ class ReportData {
     required this.cats,
     required this.accs,
     required this.catTotals,
+    required this.lang,
   });
   final String title;
   final String subtitle;
@@ -33,6 +35,7 @@ class ReportData {
   final Map<String, Category> cats;
   final Map<String, Account> accs;
   final List<(String, double)> catTotals;
+  final String lang;
 }
 
 class _Line {
@@ -53,6 +56,7 @@ class Exporter {
   // ------------------------------ Excel ------------------------------
   static Future<void> excel(ReportData d) async {
     final ex = xl.Excel.createExcel();
+    String tr(String s) => L.tr(s, d.lang);
     ex.rename('Sheet1', 'Transactions');
     final s = ex['Transactions'];
     s.appendRow([
@@ -69,9 +73,9 @@ class Exporter {
     for (final t in d.txs) {
       s.appendRow([
         xl.TextCellValue(Fmt.iso(t.date)),
-        xl.TextCellValue(t.isIncome ? 'આવક' : 'ખર્ચ'),
-        xl.TextCellValue(d.cats[t.categoryId]?.name ?? '-'),
-        xl.TextCellValue(d.accs[t.accountId]?.name ?? '-'),
+        xl.TextCellValue(tr(t.isIncome ? 'આવક' : 'ખર્ચ')),
+        xl.TextCellValue(tr(d.cats[t.categoryId]?.name ?? '-')),
+        xl.TextCellValue(tr(d.accs[t.accountId]?.name ?? '-')),
         xl.TextCellValue(t.note),
         xl.TextCellValue(t.currency),
         xl.DoubleCellValue(t.amount),
@@ -80,7 +84,7 @@ class Exporter {
       ]);
     }
     final sm = ex['Summary'];
-    sm.appendRow([xl.TextCellValue(d.title)]);
+    sm.appendRow([xl.TextCellValue(tr(d.title))]);
     sm.appendRow([xl.TextCellValue(d.subtitle)]);
     sm.appendRow([xl.TextCellValue('Income (${d.base})'), xl.DoubleCellValue(d.income)]);
     sm.appendRow([xl.TextCellValue('Expense (${d.base})'), xl.DoubleCellValue(d.expense)]);
@@ -88,7 +92,7 @@ class Exporter {
     sm.appendRow([xl.TextCellValue('')]);
     sm.appendRow([xl.TextCellValue('Category'), xl.TextCellValue('Expense (${d.base})')]);
     for (final e in d.catTotals) {
-      sm.appendRow([xl.TextCellValue(e.$1), xl.DoubleCellValue(e.$2)]);
+      sm.appendRow([xl.TextCellValue(tr(e.$1)), xl.DoubleCellValue(e.$2)]);
     }
 
     final bytes = ex.encode();
@@ -102,11 +106,13 @@ class Exporter {
   // ------------------------------- PDF -------------------------------
   // Pages are drawn with Flutter's text engine (correct Gujarati shaping)
   // and embedded in the PDF as images.
+  static String _lang = 'gu';
   static const double _w = 1240, _h = 1754, _rowH = 54;
   static const List<double> _colX = [70, 240, 470, 700];
   static const List<double> _colW = [160, 220, 220, 250];
 
   static Future<void> pdf(ReportData d) async {
+    _lang = d.lang;
     final lines = <_Line>[
       const _Line(0, ['સારાંશ']),
       _Line(1, ['કુલ આવક', Fmt.money(d.income, d.base)]),
@@ -163,7 +169,7 @@ class Exporter {
       {bool bold = false, double? maxW, bool right = false}) {
     final tp = TextPainter(
       text: TextSpan(
-        text: s,
+        text: L.tr(s, _lang),
         style: TextStyle(
           fontSize: size,
           color: color,

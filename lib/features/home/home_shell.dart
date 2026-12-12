@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 
+import '../../core/i18n/tr_text.dart';
 import '../../core/l10n/app_strings.dart';
 
 class HomeShell extends StatelessWidget {
@@ -13,7 +14,7 @@ class HomeShell extends StatelessWidget {
     return Scaffold(
       body: navigationShell,
       floatingActionButton: FloatingActionButton(
-        tooltip: AppStrings.addTransaction,
+        tooltip: context.tr(AppStrings.addTransaction),
         onPressed: () => context.push('/add'),
         child: const Icon(Icons.add),
       ),
@@ -23,27 +24,27 @@ class HomeShell extends StatelessWidget {
           index,
           initialLocation: index == navigationShell.currentIndex,
         ),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-              icon: Icon(Icons.dashboard_outlined),
-              selectedIcon: Icon(Icons.dashboard),
-              label: AppStrings.dashboard),
+              icon: const Icon(Icons.dashboard_outlined),
+              selectedIcon: const Icon(Icons.dashboard),
+              label: context.tr(AppStrings.dashboard)),
           NavigationDestination(
-              icon: Icon(Icons.receipt_long_outlined),
-              selectedIcon: Icon(Icons.receipt_long),
-              label: AppStrings.transactions),
+              icon: const Icon(Icons.receipt_long_outlined),
+              selectedIcon: const Icon(Icons.receipt_long),
+              label: context.tr(AppStrings.transactions)),
           NavigationDestination(
-              icon: Icon(Icons.bar_chart_outlined),
-              selectedIcon: Icon(Icons.bar_chart),
-              label: AppStrings.reports),
+              icon: const Icon(Icons.bar_chart_outlined),
+              selectedIcon: const Icon(Icons.bar_chart),
+              label: context.tr(AppStrings.reports)),
           NavigationDestination(
-              icon: Icon(Icons.savings_outlined),
-              selectedIcon: Icon(Icons.savings),
-              label: 'બજેટ'),
+              icon: const Icon(Icons.savings_outlined),
+              selectedIcon: const Icon(Icons.savings),
+              label: context.tr('બજેટ')),
           NavigationDestination(
-              icon: Icon(Icons.settings_outlined),
-              selectedIcon: Icon(Icons.settings),
-              label: AppStrings.settings),
+              icon: const Icon(Icons.settings_outlined),
+              selectedIcon: const Icon(Icons.settings),
+              label: context.tr(AppStrings.settings)),
         ],
       ),
     );

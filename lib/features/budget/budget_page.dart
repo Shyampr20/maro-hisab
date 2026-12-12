@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
@@ -22,7 +23,7 @@ class BudgetPage extends StatelessWidget {
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white70,
             indicatorColor: Colors.white,
-            tabs: [Tab(text: 'માસિક બજેટ'), Tab(text: 'બચત લક્ષ્ય')],
+            tabs: [Tab(child: Text('માસિક બજેટ')), Tab(child: Text('બચત લક્ષ્ય'))],
           ),
         ),
         body: const TabBarView(children: [_BudgetTab(), _GoalsTab()]),
@@ -70,7 +71,7 @@ class _BudgetTabState extends ConsumerState<_BudgetTab> {
                 controller: amount,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 decoration: const InputDecoration(
-                  labelText: 'બજેટ રકમ',
+                  label: Text('બજેટ રકમ'),
                   border: OutlineInputBorder(),
                 ),
               ),
@@ -194,19 +195,19 @@ class _GoalsTab extends ConsumerWidget {
               children: [
                 TextField(
                   controller: name,
-                  decoration: const InputDecoration(labelText: 'લક્ષ્યનું નામ', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(label: Text('લક્ષ્યનું નામ'), border: OutlineInputBorder()),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: target,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(labelText: 'લક્ષ્ય રકમ', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(label: Text('લક્ષ્ય રકમ'), border: OutlineInputBorder()),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: saved,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(labelText: 'અત્યાર સુધી બચત', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(label: Text('અત્યાર સુધી બચત'), border: OutlineInputBorder()),
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -270,7 +271,7 @@ class _GoalsTab extends ConsumerWidget {
           controller: amount,
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: 'ઉમેરવાની રકમ', border: OutlineInputBorder()),
+          decoration: const InputDecoration(label: Text('ઉમેરવાની રકમ'), border: OutlineInputBorder()),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('રદ')),

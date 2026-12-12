@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models.dart';
@@ -26,7 +27,7 @@ Future<void> showCategoryDialog(BuildContext context, {Category? category}) asyn
             children: [
               TextField(
                 controller: name,
-                decoration: const InputDecoration(labelText: 'નામ', border: OutlineInputBorder()),
+                decoration: const InputDecoration(label: Text('નામ'), border: OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               DropField<String>(
@@ -89,7 +90,7 @@ class CategoriesPage extends ConsumerWidget {
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline),
           onPressed: () async {
-            if (await confirm(context, '"${c.name}" કેટેગરી કાઢી નાખવી?')) {
+            if (await confirm(context, '${c.name}: કેટેગરી કાઢી નાખવી?')) {
               await Repo.i.remove('categories', c.id);
             }
           },

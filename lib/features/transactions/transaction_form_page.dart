@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -154,7 +155,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
                   controller: _amount,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: const InputDecoration(
-                    labelText: 'રકમ',
+                    label: Text('રકમ'),
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -177,7 +178,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
               controller: _rate,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: InputDecoration(
-                labelText: 'વિનિમય દર (1 $_currency = ? $base)',
+                label: Text('વિનિમય દર (1 $_currency = ? $base)'),
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -206,7 +207,7 @@ class _TransactionFormPageState extends ConsumerState<TransactionFormPage> {
           TextField(
             controller: _note,
             decoration: const InputDecoration(
-              labelText: 'નોંધ (વૈકલ્પિક)',
+              label: Text('નોંધ (વૈકલ્પિક)'),
               border: OutlineInputBorder(),
             ),
           ),
